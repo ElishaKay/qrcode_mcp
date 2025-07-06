@@ -2,6 +2,10 @@
 
 A QR code generation MCP server implemented using FastMCP, supporting text-to-QR code conversion with base64 encoding output.
 
+<a href="https://glama.ai/mcp/servers/@2niuhe/qrcode_mcp">
+  <img width="380" height="200" src="https://glama.ai/mcp/servers/@2niuhe/qrcode_mcp/badge" />
+</a>
+
 ## Features
 
 - Support for any text to QR code conversion (including Chinese characters)
@@ -18,6 +22,47 @@ pip install qrcode Pillow mcp
 ```
 
 ## Usage
+
+### 0. Docker Usage
+
+#### Build Image
+```bash
+docker build -t qrcode-mcp .
+```
+
+#### Run Container
+```bash
+# Default SSE mode
+docker run -p 8008:8008 qrcode-mcp
+
+# HTTP mode
+docker run -p 8008:8008 -e TRANSPORT_MODE=http qrcode-mcp
+
+# STDIO mode (for testing)
+docker run -e TRANSPORT_MODE=stdio qrcode-mcp
+
+# Custom host and port
+docker run -p 9000:9000 -e TRANSPORT_MODE=http -e HOST=0.0.0.0 -e PORT=9000 qrcode-mcp
+```
+
+#### Environment Variables
+- `TRANSPORT_MODE`: Transport mode (`sse`, `http`, `stdio`), default: `sse`
+- `HOST`: Host address to bind, default: `0.0.0.0`
+- `PORT`: Port to bind, default: `8008`
+
+#### Docker Compose
+```yaml
+version: '3.8'
+services:
+  qrcode-mcp:
+    build: .
+    ports:
+      - "8008:8008"
+    environment:
+      - TRANSPORT_MODE=sse
+      - HOST=0.0.0.0
+      - PORT=8008
+```
 
 ### 1. MCP Server Mode
 
