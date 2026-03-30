@@ -13,6 +13,10 @@ A QR code generation MCP server implemented using FastMCP, supporting text-to-QR
 - Base64 encoding
 - Support for STDIO, HTTP, and SSE transport modes
 
+## Hosted deployment
+
+A hosted deployment is available on [Fronteir AI](https://fronteir.ai/mcp/2niuhe-qrcode-mcp).
+
 ## Installation
 
 ```bash
